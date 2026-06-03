@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Page</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            color: white;
+            text-align: center;
+        }
+        h1 {
+            margin-bottom: 30px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        .controls {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        button {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        button:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        button:active {
+            transform: translateY(0);
+        }
+        #content {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 12px;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.2);
+            width: 80%;
+            max-width: 500px;
+            margin-top: 20px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+        #content.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        #counter {
+            font-size: 18px;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        .info {
+            margin-top: 30px;
+            font-size: 14px;
+            opacity: 0.8;
+            max-width: 400px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Interactive Dashboard</h1>
+    <div class="controls">
+        <button id="toggleButton">Show Content</button>
+        <button id="resetButton">Reset</button>
+    </div>
+    <div id="content">
+        <p>Welcome to the interactive dashboard! This content appears when you click the button.</p>
+        <p>Try clicking the button multiple times to see the counter increase!</p>
+        <div id="counter">Clicks: 0</div>
+    </div>
+    <div class="info">
+        <p>💡 Tips:</p>
+        <ul style="text-align: left; display: inline-block;">
+            <li>Hover over buttons for interactive effects</li>
+            <li>Click "Show Content" to toggle the panel</li>
+            <li>Watch the click counter increase</li>
+            <li>Use "Reset" to start over</li>
+        </ul>
+    </div>
+
+    <script>
+        let clickCount = 0;
+        const toggleButton = document.getElementById('toggleButton');
+        const resetButton = document.getElementById('resetButton');
+        const content = document.getElementById('content');
+        const counterDisplay = document.getElementById('counter');
+
+        toggleButton.addEventListener('click', function() {
+            content.classList.toggle('visible');
+            if (content.classList.contains('visible')) {
+                toggleButton.textContent = 'Hide Content';
+            } else {
+                toggleButton.textContent = 'Show Content';
+            }
+            // Increment counter only when showing content
+            if (content.classList.contains('visible')) {
+                clickCount++;
+                counterDisplay.textContent = `Clicks: ${clickCount}`;
+            }
+        });
+
+        resetButton.addEventListener('click', function() {
+            clickCount = 0;
+            counterDisplay.textContent = `Clicks: ${clickCount}`;
+            content.classList.remove('visible');
+            toggleButton.textContent = 'Show Content';
+        });
+    </script>
+</body>
+</html>
